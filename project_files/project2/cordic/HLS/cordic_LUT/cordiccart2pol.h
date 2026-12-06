@@ -4,19 +4,17 @@
 #include <ap_fixed.h>
 
 #define DEBUG 0
-//#define SYNTHESIS // uncomment me for synthesis; comment me for simulation
 
-typedef ap_fixed<8,3> data_t; // Data type of a value in the LUT
+#define TOTAL_bits 8  // total bits of every data type (input address type and data_t)
+#define INT_bits   3  // integer bits of every data type (same as 2b)
 
-#define W			8  // Total size of fixed-point representation
-#define I			2  // Number of integer bits of fixed-point representation
+typedef ap_fixed<TOTAL_bits, INT_bits> data_t; // Data type of a value in the LUT
+
+#define W			TOTAL_bits  // Total size of fixed-point representation
+#define I			INT_bits    // Number of integer bits of fixed-point representation
 #define FRACTIONAL_BITS	W-I  // Number of fractional bits
 #define LUT_SIZE	(1 << (W << 1)) // Size of the LUT = 2^(2*W)
 
-extern data_t my_LUT_r[LUT_SIZE];
-extern data_t my_LUT_th[LUT_SIZE];
-
 void cordiccart2pol(data_t x, data_t y, data_t * r,  data_t * theta);
-void init_cart2pol_LUTs(data_t my_LUT_th[LUT_SIZE], data_t my_LUT_r[LUT_SIZE]);
 
 #endif // CORDICCART2POL_H
